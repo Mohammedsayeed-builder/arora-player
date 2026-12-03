@@ -13,6 +13,13 @@
 
     <CheckBoxPreference
             app:singleLineTitle="false"
+            android:defaultValue="true"
+            android:key="seek_bar_thumbnails"
+            android:summary="@string/seek_bar_thumbnails_summary"
+            android:title="@string/seek_bar_thumbnails"/>
+
+    <CheckBoxPreference
+            app:singleLineTitle="false"
             android:defaultValue="false"
             android:key="popup_force_legacy"
             android:summary="@string/popup_force_legacy_summary"

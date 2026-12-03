@@ -304,6 +304,7 @@ const val KEY_AOUT = "aout"
 
 const val KEY_HARDWARE_ACCELERATION = "hardware_acceleration"
 const val KEY_ALWAYS_FAST_SEEK = "always_fast_seek"
+const val KEY_SEEK_BAR_THUMBNAILS = "seek_bar_thumbnails"
 const val KEY_AUDIO_PLAYER_SHOW_COVER = "audio_player_show_cover"
 const val KEY_ENABLE_CLONE_MODE = "enable_clone_mode"
 const val KEY_USER_DECLINED_STORAGE_ACCESS = "user_declined_storage_access"

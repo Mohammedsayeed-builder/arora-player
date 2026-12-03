@@ -257,6 +257,46 @@
                 vlc:layout_constraintStart_toStartOf="parent"
                 vlc:mediamax="@{(int)progress.length}" />
 
+<!--      Seek bar preview: thumbnail + timestamp shown while scrubbing (FR-UX-02) -->
+        <LinearLayout
+                android:id="@+id/seek_preview_container"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="6dp"
+                android:clickable="false"
+                android:focusable="false"
+                android:gravity="center_horizontal"
+                android:importantForAccessibility="no"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible"
+                vlc:layout_constraintBottom_toTopOf="@+id/player_overlay_seekbar"
+                vlc:layout_constraintStart_toStartOf="parent">
+
+            <ImageView
+                    android:id="@+id/seek_preview_image"
+                    android:layout_width="@dimen/seek_preview_width"
+                    android:layout_height="@dimen/seek_preview_height"
+                    android:background="@drawable/seek_preview_background"
+                    android:contentDescription="@null"
+                    android:scaleType="centerCrop" />
+
+            <TextView
+                    android:id="@+id/seek_preview_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/seek_preview_background"
+                    android:fontFamily="sans-serif-medium"
+                    android:paddingStart="6dp"
+                    android:paddingTop="2dp"
+                    android:paddingEnd="6dp"
+                    android:paddingBottom="2dp"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    tools:text="1:23:45" />
+        </LinearLayout>
+
         <androidx.constraintlayout.widget.ConstraintLayout
                 android:id="@+id/bookmark_marker_container"
                 android:layout_width="0dp"
