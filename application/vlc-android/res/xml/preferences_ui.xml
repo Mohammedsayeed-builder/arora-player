@@ -13,6 +13,14 @@
             android:entries="@array/daynight_mode_entries"
             android:entryValues="@array/daynight_mode_values"/>
 
+    <ListPreference
+            android:defaultValue="auto"
+            android:entries="@array/glass_effects_entries"
+            android:entryValues="@array/glass_effects_values"
+            android:key="glass_effects"
+            android:summary="@string/glass_effects_summary"
+            android:title="@string/glass_effects_title"/>
+
     <CheckBoxPreference
             app:singleLineTitle="false"
             android:key="tv_ui"

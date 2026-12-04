@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Aurora Glass tokens - light theme (design-glass.md 4).
+  Dark values live in values-night/aurora_colors.xml. Names carry the aurora_
+  prefix so they never collide with upstream resources (NFR-15).
+  Glass is only for the control layer; content surfaces stay opaque.
+-->
+<resources>
+    <color name="aurora_canvas">#F6F7FA</color>
+    <color name="aurora_surface">#FFFFFF</color>
+    <color name="aurora_surface_raised">#FFFFFF</color>
+
+    <color name="aurora_text_primary">#12151C</color>
+    <color name="aurora_text_secondary">#4A5262</color>
+    <color name="aurora_text_disabled">#6B7380</color>
+
+    <color name="aurora_accent_teal">#087A66</color>
+    <color name="aurora_accent_violet">#5B4CE0</color>
+    <color name="aurora_on_accent">#FFFFFF</color>
+
+    <color name="aurora_error">#B3261E</color>
+    <color name="aurora_warning">#7A5200</color>
+    <color name="aurora_success">#1B6B45</color>
+    <color name="aurora_focus_ring">#12151C</color>
+
+    <!-- Glass: thin 45%, regular 62%, thick 85% -->
+    <color name="aurora_glass_thin">#73FFFFFF</color>
+    <color name="aurora_glass_regular">#9EFFFFFF</color>
+    <color name="aurora_glass_thick">#D9FFFFFF</color>
+    <color name="aurora_glass_border">#14000000</color>
+    <color name="aurora_glass_highlight">#80FFFFFF</color>
+
+    <!-- Scrims over video -->
+    <color name="aurora_scrim_top">#A6000000</color>
+    <color name="aurora_scrim_bottom">#BF000000</color>
+    <color name="aurora_scrim_transparent">#00000000</color>
+
+    <!-- AMOLED canvas, selected by the theme -->
+    <color name="aurora_canvas_amoled">#000000</color>
+</resources>

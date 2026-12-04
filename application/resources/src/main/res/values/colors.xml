@@ -130,40 +130,4 @@
     <color name="material_blue">#2196f3</color>
     <color name="material_pink">#e91e63</color>
 
-    <!-- ================= Aurora design tokens (design.md 3.1) ================= -->
-    <!-- Dark is the default theme. Do not rename: new UI references these names. -->
-    <color name="aurora_bg_canvas">#0B0D12</color>
-    <color name="aurora_bg_surface">#12151C</color>
-    <color name="aurora_bg_raised">#1A1E27</color>
-    <color name="aurora_bg_overlay">#D10C0E14</color>
-    <color name="aurora_bg_canvas_overlay">#CC0B0D12</color>
-
-    <color name="aurora_text_primary">#F2F4F8</color>
-    <color name="aurora_text_secondary">#AAB2C0</color>
-    <color name="aurora_text_disabled">#6B7380</color>
-
-    <color name="aurora_accent_primary">#2EE6C5</color>
-    <color name="aurora_on_accent">#06231D</color>
-    <color name="aurora_accent_secondary">#8B7CFF</color>
-
-    <color name="aurora_border_subtle">#1AFFFFFF</color>
-    <color name="aurora_focus_ring">#FFFFFF</color>
-
-    <color name="aurora_state_success">#3DDC97</color>
-    <color name="aurora_state_warning">#FFB84D</color>
-    <color name="aurora_state_error">#FF6B6B</color>
-    <color name="aurora_state_info">#5CC8FF</color>
-
-    <!-- Light theme -->
-    <color name="aurora_light_bg_canvas">#F6F7FA</color>
-    <color name="aurora_light_bg_surface">#FFFFFF</color>
-    <color name="aurora_light_bg_raised">#FFFFFF</color>
-    <color name="aurora_light_text_primary">#12151C</color>
-    <color name="aurora_light_text_secondary">#4A5262</color>
-    <color name="aurora_light_accent_primary">#087A66</color>
-    <color name="aurora_light_accent_secondary">#5B4CE0</color>
-
-    <!-- AMOLED -->
-    <color name="aurora_amoled_bg_canvas">#000000</color>
-    <color name="aurora_amoled_bg_surface">#07090D</color>
 </resources>

@@ -130,12 +130,20 @@
     <dimen name="aurora_space_48">48dp</dimen>
     <dimen name="aurora_space_64">64dp</dimen>
 
-    <!-- Radius -->
-    <dimen name="aurora_radius_4">4dp</dimen>
-    <dimen name="aurora_radius_8">8dp</dimen>
-    <dimen name="aurora_radius_12">12dp</dimen>
-    <dimen name="aurora_radius_20">20dp</dimen>
+    <!-- Radius (design-glass.md 4.3) -->
+    <dimen name="aurora_radius_s">8dp</dimen>
+    <dimen name="aurora_radius_m">12dp</dimen>
+    <dimen name="aurora_radius_l">20dp</dimen>
+    <dimen name="aurora_radius_xl">28dp</dimen>
     <dimen name="aurora_radius_pill">999dp</dimen>
+
+    <!-- Floating bar inset from screen edges and above the system navigation -->
+    <dimen name="aurora_nav_inset">12dp</dimen>
+
+    <!-- Blur radii for Tier B (API 31+). Hard cap: 2 blur views at once. -->
+    <dimen name="aurora_blur_thin">10dp</dimen>
+    <dimen name="aurora_blur_regular">16dp</dimen>
+    <dimen name="aurora_blur_thick">24dp</dimen>
 
     <!-- Minimum touch target (design.md 3.3 / WCAG 2.2 AA) -->
     <dimen name="aurora_touch_target">48dp</dimen>
