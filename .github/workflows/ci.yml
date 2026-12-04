@@ -59,6 +59,8 @@ jobs:
       #    published libvlc-all / medialibrary artifacts from Maven Central
       - name: Bootstrap (compile.sh --init)
         run: |
+          git config --global user.name "Aurora CI"
+          git config --global user.email "ci@auroraplayer.invalid"
           git config --global --add safe.directory "$PWD/libvlcjni"
           ./buildsystem/compile.sh --init
 
