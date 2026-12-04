@@ -292,7 +292,7 @@
                     android:paddingTop="2dp"
                     android:paddingEnd="6dp"
                     android:paddingBottom="2dp"
-                    android:textColor="@color/white"
+                    android:textColor="@color/aurora_text_primary"
                     android:textSize="12sp"
                     tools:text="1:23:45" />
         </LinearLayout>

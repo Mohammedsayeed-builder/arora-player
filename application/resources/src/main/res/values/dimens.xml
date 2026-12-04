@@ -118,4 +118,25 @@
     <dimen name="audio_cover">48dp</dimen>
     <dimen name="video_cover">100dp</dimen>
 
+
+    <!-- ================= Aurora design tokens (design.md 3.3) ================= -->
+    <!-- 4-pt spacing grid -->
+    <dimen name="aurora_space_4">4dp</dimen>
+    <dimen name="aurora_space_8">8dp</dimen>
+    <dimen name="aurora_space_12">12dp</dimen>
+    <dimen name="aurora_space_16">16dp</dimen>
+    <dimen name="aurora_space_24">24dp</dimen>
+    <dimen name="aurora_space_32">32dp</dimen>
+    <dimen name="aurora_space_48">48dp</dimen>
+    <dimen name="aurora_space_64">64dp</dimen>
+
+    <!-- Radius -->
+    <dimen name="aurora_radius_4">4dp</dimen>
+    <dimen name="aurora_radius_8">8dp</dimen>
+    <dimen name="aurora_radius_12">12dp</dimen>
+    <dimen name="aurora_radius_20">20dp</dimen>
+    <dimen name="aurora_radius_pill">999dp</dimen>
+
+    <!-- Minimum touch target (design.md 3.3 / WCAG 2.2 AA) -->
+    <dimen name="aurora_touch_target">48dp</dimen>
 </resources>

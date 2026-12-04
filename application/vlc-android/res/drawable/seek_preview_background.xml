@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Preview card shown above the seek bar while scrubbing (Aurora canvas #0B0D12 at 80%). -->
+<!-- Preview card shown above the seek bar while scrubbing (design.md 6.1). -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
        android:shape="rectangle">
-    <solid android:color="#CC0B0D12" />
-    <corners android:radius="6dp" />
+    <solid android:color="@color/aurora_bg_canvas_overlay" />
+    <corners android:radius="@dimen/aurora_radius_8" />
     <stroke
             android:width="1dp"
-            android:color="#33FFFFFF" />
+            android:color="@color/aurora_border_subtle" />
 </shape>
