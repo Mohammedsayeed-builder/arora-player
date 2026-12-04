@@ -8,9 +8,9 @@ Tick a slice only when it is committed **and** its CI build is green.
 | 0 | Rebrand baseline: `applicationId`, product name, permissions | FR-DIST-05 | `ae095685` | done | n/a |
 | 1 | Identity art pack (icons, logo, notification icons, TV banners) | design.md §2 | `9c866444` | done | n/a |
 | 2 | Asset hygiene + About-screen identity | design.md §2 | `dab44c8d` | done | n/a |
-| 3 | GitHub Actions CI build gate | — | `a215225c` | done | red |
-| 3b | Get the CI build green | — | pending | in progress | red |
-| 5 | Seek-bar thumbnail previews (with graceful fallback) | FR-UX-02 | `ef83e4e` | committed, PR #1 | red |
+| 3 | GitHub Actions CI build gate | — | `a215225c` | done | green |
+| 3b | Get the CI build green | — | `6df58f8` | done | green (run 47367632231) |
+| 5 | Seek-bar thumbnail previews (with graceful fallback) | FR-UX-02 | `ef83e4e` | done, PR #1 | green |
 | 4 | Resume + "Continue Watching" row, watched markers, progress | FR-CORE-03, FR-LIB-02 | — | not started | — |
 | 6 | Folder-structure browsing as a first-class view | FR-LIB-01 | — | not started | — |
 | 7 | Playback gestures + click/tap behaviour review | FR-UX-04 | — | not started | — |
@@ -30,10 +30,17 @@ library browser rework that is better done on top of a green build. Recorded in
 
 ## CI status detail
 
-The gate fails in `Bootstrap (compile.sh --init)`, before any compilation:
-the runner has no git identity, so `compile.sh` cannot apply its custom VLC
-patches (`Committer identity unknown`). The fix is committed on the feature
-branch; it is unverified until the workflow runs again.
+Green since run 47367632231 (2026-12-04, commit `39979d3d`). The earlier
+failures were all `Bootstrap (compile.sh --init)`: the runner had no git
+identity, so `compile.sh` could not apply its custom VLC patches. Fixed by
+setting a repo-local identity inside that step.
+
+Verified against the produced artifact: package `com.auroraplayer.app`,
+label "Aurora Player", four ABIs, `libvlc.so` present, and the slice-5
+classes (`SeekBarPreviewProvider`, `SeekPreviewTimeline`) inside the dex.
+
+Still open: the build is **debug-signed**. A release build needs a keystore in
+repository secrets, which is the owner's decision (`REVIEW_NOTES.md`).
 
 ## What is not verified anywhere
 
