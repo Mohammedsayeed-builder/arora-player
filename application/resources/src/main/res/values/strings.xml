@@ -1219,6 +1219,8 @@
     <string name="notch">Notch</string>
     <string name="always_fast_seek">Always use fast seek</string>
     <string name="always_fast_seek_summary">Seek is faster but may be less precise</string>
+    <string name="seek_bar_thumbnails">Seek bar thumbnails</string>
+    <string name="seek_bar_thumbnails_summary">Show a preview frame and its timestamp while you drag the seek bar. Local videos only</string>
     <string name="touch_only">Touch only feature</string>
     <string name="touch_only_description">Switching to the mobile interface can only be done with a tactile screen or a mouse.\nPlease slide below to verify that this feature is safe to change.</string>
     <string name="no_web_browser">No web browser installed</string>
@@ -1447,4 +1449,9 @@
     <string name="feedback_email_warning_try_anyway">Try anyway</string>
     <string name="forum_url" translatable="false">https://forum.videolan.org/viewforum.php?f=35</string>
     <string name="doc_url" translatable="false">https://docs.videolan.me/vlc-user/android/</string>
+    <string name="glass_effects_title">Glass effects</string>
+    <string name="glass_effects_summary">Translucent panels and blurred backgrounds. Auto turns them off when Battery Saver is on or the device is low on memory</string>
+    <string name="glass_effects_auto">Auto</string>
+    <string name="glass_effects_on">On</string>
+    <string name="glass_effects_off">Off (solid panels)</string>
 </resources>

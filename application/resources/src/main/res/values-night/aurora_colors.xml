@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aurora Glass tokens - dark theme, the default (design-glass.md 4.1, 4.2). -->
+<resources>
+    <color name="aurora_canvas">#0B0D12</color>
+    <color name="aurora_surface">#12151C</color>
+    <color name="aurora_surface_raised">#1A1E27</color>
+
+    <color name="aurora_text_primary">#F2F4F8</color>
+    <color name="aurora_text_secondary">#AAB2C0</color>
+    <color name="aurora_text_disabled">#6B7380</color>
+
+    <color name="aurora_accent_teal">#2EE6C5</color>
+    <color name="aurora_accent_violet">#8B7CFF</color>
+    <color name="aurora_on_accent">#06231D</color>
+
+    <color name="aurora_error">#FF6B6B</color>
+    <color name="aurora_warning">#FFB84D</color>
+    <color name="aurora_success">#3DDC97</color>
+    <color name="aurora_focus_ring">#FFFFFF</color>
+
+    <!-- Glass: thin 35%, regular 55%, thick 80% -->
+    <color name="aurora_glass_thin">#59121520</color>
+    <color name="aurora_glass_regular">#8C121520</color>
+    <color name="aurora_glass_thick">#CC121520</color>
+    <color name="aurora_glass_border">#24FFFFFF</color>
+    <color name="aurora_glass_highlight">#38FFFFFF</color>
+
+    <color name="aurora_scrim_top">#A6000000</color>
+    <color name="aurora_scrim_bottom">#BF000000</color>
+    <color name="aurora_scrim_transparent">#00000000</color>
+
+    <color name="aurora_canvas_amoled">#000000</color>
+</resources>

@@ -40,6 +40,7 @@ import android.view.animation.AnimationUtils
 import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.SeekBar
 import android.widget.TextView
 import androidx.annotation.StringRes
 import androidx.appcompat.content.res.AppCompatResources
@@ -62,6 +63,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.videolan.libvlc.util.AndroidUtil
+import org.videolan.medialibrary.Tools
 import org.videolan.medialibrary.interfaces.media.MediaWrapper
 import org.videolan.medialibrary.media.MediaWrapperImpl
 import org.videolan.resources.AndroidDevices
@@ -72,6 +74,7 @@ import org.videolan.tools.KEY_ALWAYS_FAST_SEEK
 import org.videolan.tools.KEY_ENABLE_CASTING
 import org.videolan.tools.KEY_ENABLE_CLONE_MODE
 import org.videolan.tools.KEY_PLAYBACK_SPEED_VIDEO_GLOBAL
+import org.videolan.tools.KEY_SEEK_BAR_THUMBNAILS
 import org.videolan.tools.SCREENSHOT_MODE
 import org.videolan.tools.SHOW_ORIENTATION_BUTTON
 import org.videolan.tools.Settings
@@ -136,6 +139,9 @@ class VideoPlayerOverlayDelegate (private val player: VideoPlayerActivity) {
 
     private var overlayTimeout = 0
     private var wasPlaying = true
+
+    private var seekPreviewProvider: SeekBarPreviewProvider? = null
+    private var seekPreviewShown = false
 
     lateinit var playToPause: AnimatedVectorDrawableCompat
     lateinit var pauseToPlay: AnimatedVectorDrawableCompat
@@ -1009,6 +1015,7 @@ class VideoPlayerOverlayDelegate (private val player: VideoPlayerActivity) {
         if (!fromUser && (player.isTalkbackIsEnabled() && !forceTalkback)) return
         if (player.isShowing) {
             if (isBookmarkShown()) hideBookmarks()
+            hideSeekPreview()
             player.handler.removeMessages(VideoPlayerActivity.FADE_OUT)
             if (!player.displayManager.isPrimary) {
                 overlayBackground?.startAnimation(AnimationUtils.loadAnimation(player, android.R.anim.fade_out))
@@ -1154,7 +1161,61 @@ class VideoPlayerOverlayDelegate (private val player: VideoPlayerActivity) {
     fun getOverlayBrightness() = if (::playerOverlayBrightness.isInitialized) playerOverlayBrightness else null
 
     fun getOverlayVolume() = if (::playerOverlayVolume.isInitialized) playerOverlayVolume else null
+
+    /**
+     * Shows the preview card above the seek bar for the media currently playing (PRD FR-UX-02).
+     * Previews are only produced for local files: network sources would need a keyframe fetch that
+     * must never block playback.
+     */
+    fun showSeekPreview(seekBar: SeekBar) {
+        if (!::hudBinding.isInitialized) return
+        if (!player.settings.getBoolean(KEY_SEEK_BAR_THUMBNAILS, true)) return
+        val uri = player.service?.currentMediaWrapper?.uri ?: return
+        if (!uri.scheme.isSchemeFile() && uri.scheme != "content") return
+        val provider = seekPreviewProvider
+                ?: SeekBarPreviewProvider(player).also { seekPreviewProvider = it }
+        provider.setMedia(uri)
+        seekPreviewShown = true
+        hudBinding.seekPreviewContainer.setVisible()
+        updateSeekPreview(seekBar)
+    }
+
+    /** Moves the preview card under the thumb and refreshes its frame and timestamp. */
+    fun updateSeekPreview(seekBar: SeekBar) {
+        if (!seekPreviewShown || !::hudBinding.isInitialized) return
+        hudBinding.seekPreviewTime.text = Tools.millisToString(seekBar.progress.toLong())
+        positionSeekPreview(seekBar)
+        seekPreviewProvider?.request(seekBar.progress.toLong()) { bitmap ->
+            if (seekPreviewShown && ::hudBinding.isInitialized) hudBinding.seekPreviewImage.setImageBitmap(bitmap)
+        }
+    }
+
+    /** Hides the preview card and drops the frames cached for the current media. */
+    fun hideSeekPreview() {
+        seekPreviewShown = false
+        if (!::hudBinding.isInitialized) return
+        hudBinding.seekPreviewContainer.setGone()
+        hudBinding.seekPreviewImage.setImageDrawable(null)
+        seekPreviewProvider?.clear()
+    }
+
+    private fun positionSeekPreview(seekBar: SeekBar) {
+        val container = hudBinding.seekPreviewContainer
+        container.post {
+            val parentWidth = (container.parent as? View)?.width ?: return@post
+            if (parentWidth <= 0 || container.width <= 0) return@post
+            val fraction = SeekPreviewTimeline.fractionFor(seekBar.progress, seekBar.max)
+            val trackLeft = seekBar.left + seekBar.paddingLeft
+            val trackWidth = (seekBar.width - seekBar.paddingLeft - seekBar.paddingRight).coerceAtLeast(1)
+            val center = trackLeft + trackWidth * fraction
+            container.translationX = SeekPreviewTimeline.translationXFor(center, container.width, parentWidth)
+        }
+    }
+
     fun onDestroy() {
         bookmarkListDelegate = null
+        seekPreviewProvider?.release()
+        seekPreviewProvider = null
+        seekPreviewShown = false
     }
 }

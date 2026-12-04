@@ -415,10 +415,12 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
         override fun onStartTrackingTouch(seekBar: SeekBar) {
             isDragging = true
             overlayDelegate.showOverlayTimeout(OVERLAY_INFINITE)
+            overlayDelegate.showSeekPreview(seekBar)
         }
 
         override fun onStopTrackingTouch(seekBar: SeekBar) {
             isDragging = false
+            overlayDelegate.hideSeekPreview()
             overlayDelegate.showOverlay(true)
             seek(seekBar.progress.toLong(), fromUser = true, fast = false)
         }
@@ -431,6 +433,7 @@ open class VideoPlayerActivity : AppCompatActivity(), PlaybackService.Callback, 
             if (fromUser) {
                 overlayDelegate.showOverlay(true)
                 overlayDelegate.hudBinding.playerOverlaySeekbar.forceAccessibilityUpdate()
+                if (isDragging) overlayDelegate.updateSeekPreview(seekBar)
             }
         }
     }

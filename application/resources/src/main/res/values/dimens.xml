@@ -30,6 +30,8 @@
     <dimen name="overlay_margin">4dp</dimen>
 
     <dimen name="seekbar_height">1dip</dimen>
+    <dimen name="seek_preview_width">160dp</dimen>
+    <dimen name="seek_preview_height">90dp</dimen>
     <dimen name="images_margin_sides">10dp</dimen>
     <dimen name="seek_margin_sides">8dp</dimen>
     <dimen name="time_margin_sides">16dp</dimen>
@@ -116,4 +118,33 @@
     <dimen name="audio_cover">48dp</dimen>
     <dimen name="video_cover">100dp</dimen>
 
+
+    <!-- ================= Aurora design tokens (design.md 3.3) ================= -->
+    <!-- 4-pt spacing grid -->
+    <dimen name="aurora_space_4">4dp</dimen>
+    <dimen name="aurora_space_8">8dp</dimen>
+    <dimen name="aurora_space_12">12dp</dimen>
+    <dimen name="aurora_space_16">16dp</dimen>
+    <dimen name="aurora_space_24">24dp</dimen>
+    <dimen name="aurora_space_32">32dp</dimen>
+    <dimen name="aurora_space_48">48dp</dimen>
+    <dimen name="aurora_space_64">64dp</dimen>
+
+    <!-- Radius (design-glass.md 4.3) -->
+    <dimen name="aurora_radius_s">8dp</dimen>
+    <dimen name="aurora_radius_m">12dp</dimen>
+    <dimen name="aurora_radius_l">20dp</dimen>
+    <dimen name="aurora_radius_xl">28dp</dimen>
+    <dimen name="aurora_radius_pill">999dp</dimen>
+
+    <!-- Floating bar inset from screen edges and above the system navigation -->
+    <dimen name="aurora_nav_inset">12dp</dimen>
+
+    <!-- Blur radii for Tier B (API 31+). Hard cap: 2 blur views at once. -->
+    <dimen name="aurora_blur_thin">10dp</dimen>
+    <dimen name="aurora_blur_regular">16dp</dimen>
+    <dimen name="aurora_blur_thick">24dp</dimen>
+
+    <!-- Minimum touch target (design.md 3.3 / WCAG 2.2 AA) -->
+    <dimen name="aurora_touch_target">48dp</dimen>
 </resources>
