@@ -18,7 +18,7 @@ section 10, which inserts the Aurora Glass slices before the feature slices in
 
 | Slice | Name | Commit | Status | CI |
 |---|---|---|---|---|
-| 4 | Rebrand cleanup: no "VLC" in user-facing strings, no cone art | — | **not started** | — |
+| 4 | Rebrand cleanup: no "VLC" in user-facing strings, no cone art, no update prompt | this commit | done | pending |
 | 5 | Aurora theme + glass tokens (S and F tiers), `GlassPref`, resolver, Appearance setting | `HEAD` | done | pending |
 | 6 | Floating glass nav + app bar + empty states + tab chips | — | not started | — |
 | 7 | Onboarding redesign (aurora mesh, glass card) | — | not started | — |
