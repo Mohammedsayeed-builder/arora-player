@@ -40,8 +40,6 @@ import org.videolan.tools.RESULT_RESTART_APP
 import org.videolan.tools.Settings
 import org.videolan.vlc.ScanProgress
 import org.videolan.vlc.StartActivity
-import org.videolan.vlc.gui.dialogs.UPDATE_DATE
-import org.videolan.vlc.gui.dialogs.UPDATE_URL
 import org.videolan.vlc.gui.helpers.hf.StoragePermissionsDelegate
 import org.videolan.vlc.reloadLibrary
 import org.videolan.vlc.util.LifecycleAwareScheduler
